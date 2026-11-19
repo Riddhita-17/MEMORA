@@ -243,17 +243,29 @@ class RetrievalRegistry:
                         }
                     )
             if chunks_to_add and self.vector_retriever.embedding_available:
-                texts = [c["content"] for c in chunks_to_add]
-                embs = self.vector_retriever.embedding_model.encode(
-                    texts,
-                    convert_to_numpy=True,
-                    normalize_embeddings=True,
-                    show_progress_bar=False,
-                )
-                self.vector_retriever.add_chunks(chunks_to_add, embs)
-                self.bm25_retriever.add_chunks(chunks_to_add)
-                for c in chunks_to_add:
-                    self.chunk_lookup[c["chunk_id"]] = c
+                model = self.vector_retriever.embedding_model
+                if model is not None:
+                    texts = [c["content"] for c in chunks_to_add]
+                    try:
+                        import torch
+                        with torch.inference_mode():
+                            embs = model.encode(
+                                texts,
+                                convert_to_numpy=True,
+                                normalize_embeddings=True,
+                                show_progress_bar=False,
+                                batch_size=16,
+                            )
+                    except (ImportError, TypeError):
+                        embs = model.encode(
+                            texts,
+                            convert_to_numpy=True,
+                            normalize_embeddings=True,
+                        )
+                    self.vector_retriever.add_chunks(chunks_to_add, embs)
+                    self.bm25_retriever.add_chunks(chunks_to_add)
+                    for c in chunks_to_add:
+                        self.chunk_lookup[c["chunk_id"]] = c
             return len(chunks_to_add)
         except Exception as exc:
             logger.warning("Could not sync database chunks: %s", exc)

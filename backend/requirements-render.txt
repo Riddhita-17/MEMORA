@@ -1,0 +1,43 @@
+# MEMORA Production Requirements for Render (CPU-Only)
+# Official PyTorch CPU wheel repository prevents CUDA/cuDNN/NCCL GPU package downloads
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Web API & Validation
+fastapi==0.162.0
+uvicorn==0.54.0
+pydantic==2.14.2
+python-dotenv==1.2.4
+httpx==0.28.1
+python-multipart>=0.0.9
+
+# Document Processing & Ingestion
+pypdf>=5.0.0
+python-docx>=1.1.0
+
+# Database & Auth
+SQLAlchemy==2.0.55
+bcrypt==5.0.0
+itsdangerous==2.2.0
+
+# Knowledge Graph
+neo4j==6.3.1
+networkx==3.6.1
+
+# PyTorch CPU (Official CPU-only binary wheel; excludes all CUDA GPU libraries)
+torch==2.14.1+cpu
+
+# Vector Retrieval, Lexical Search & Reranking
+faiss-cpu==1.15.1
+sentence-transformers==6.1.0
+transformers==5.18.0
+rank-bm25==0.2.2
+
+# LLM Integration
+groq==1.7.0
+
+# Data Processing
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.1
+scipy==1.17.1

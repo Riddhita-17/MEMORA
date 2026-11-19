@@ -22,12 +22,24 @@ _EMBED_EXECUTOR = ThreadPoolExecutor(max_workers=1, thread_name_prefix="memora-e
 def _load_sentence_transformer(model_name: str, *, allow_download: bool) -> tuple[Any | None, str | None]:
     """Load SentenceTransformer from local cache first without unnecessary downloads."""
     import os
+
+    try:
+        import torch
+        torch.set_num_threads(1)
+        if hasattr(torch, "set_num_interop_threads"):
+            try:
+                torch.set_num_interop_threads(1)
+            except RuntimeError:
+                pass
+    except Exception:
+        pass
+
     from sentence_transformers import SentenceTransformer
 
     cache_folder = os.getenv("SENTENCE_TRANSFORMERS_HOME") or os.getenv("HF_HOME")
 
     try:
-        model = SentenceTransformer(model_name, cache_folder=cache_folder, local_files_only=True)
+        model = SentenceTransformer(model_name, cache_folder=cache_folder, device="cpu", local_files_only=True)
         return model, None
     except Exception as local_exc:
         if not allow_download:
@@ -39,7 +51,7 @@ def _load_sentence_transformer(model_name: str, *, allow_download: bool) -> tupl
             return None, str(local_exc)
 
     try:
-        model = SentenceTransformer(model_name, cache_folder=cache_folder, local_files_only=False)
+        model = SentenceTransformer(model_name, cache_folder=cache_folder, device="cpu", local_files_only=False)
         return model, None
     except Exception as exc:
         logger.warning("Failed to load embedding model '%s': %s", model_name, exc)
@@ -58,13 +70,16 @@ class FaissVectorRetriever:
         embedding_model: Any | None,
         model_name: str,
         init_error: str | None = None,
+        allow_download: bool = False,
     ) -> None:
         self.faiss_index = faiss_index
         self.index_to_chunk_row = index_to_chunk_row
         self.chunks_df = chunks_df
-        self.embedding_model = embedding_model
+        self._embedding_model = embedding_model
         self.model_name = model_name
         self.init_error = init_error
+        self.allow_download = allow_download
+        self._model_lock = threading.Lock()
         self._encode_lock = threading.Lock()
         self._query_vec_cache: OrderedDict[str, np.ndarray] = OrderedDict()
         self._query_vec_cache_max = 1024
@@ -86,6 +101,40 @@ class FaissVectorRetriever:
             else []
         )
 
+    @property
+    def embedding_model(self) -> Any | None:
+        """Return SentenceTransformer instance, lazy-loading on first access if needed."""
+        if self._embedding_model is not None:
+            return self._embedding_model
+        with self._model_lock:
+            if self._embedding_model is not None:
+                return self._embedding_model
+            if self.init_error or self.faiss_index is None:
+                return None
+            logger.info("Lazy-loading SentenceTransformer embedding model: %s (CPU)", self.model_name)
+            model, err = _load_sentence_transformer(
+                self.model_name,
+                allow_download=self.allow_download,
+            )
+            if err:
+                self.init_error = f"Embedding model unavailable: {err}"
+                logger.warning("Failed lazy-loading embedding model: %s", err)
+                return None
+            dim_getter = getattr(model, "get_embedding_dimension", None)
+            if dim_getter is None:
+                dim_getter = getattr(model, "get_sentence_embedding_dimension", None)
+            model_dim = dim_getter() if callable(dim_getter) else None
+            if model_dim is not None and self.faiss_index is not None and int(model_dim) != int(self.faiss_index.d):
+                self.init_error = f"Dimension mismatch: FAISS d={self.faiss_index.d} vs model dim={model_dim}"
+                logger.error("%s", self.init_error)
+                return None
+            self._embedding_model = model
+            return self._embedding_model
+
+    @embedding_model.setter
+    def embedding_model(self, model: Any | None) -> None:
+        self._embedding_model = model
+
     @classmethod
     def from_paths(
         cls,
@@ -97,7 +146,7 @@ class FaissVectorRetriever:
         allow_download: bool = False,
         embedding_model: Any | None = None,
     ) -> "FaissVectorRetriever":
-        """Load FAISS index, mapping CSV, and embedding model safely."""
+        """Load FAISS index and mapping CSV safely, preparing embedding model for lazy loading."""
         errors: list[str] = []
         faiss_index: faiss.Index | None = None
         index_to_chunk_row: dict[int, int] = {}
@@ -127,14 +176,7 @@ class FaissVectorRetriever:
                 errors.append(str(exc))
 
         loaded_model = embedding_model
-        if loaded_model is None and faiss_index is not None:
-            loaded_model, model_err = _load_sentence_transformer(
-                model_name,
-                allow_download=allow_download,
-            )
-            if model_err:
-                errors.append(f"Embedding model unavailable: {model_err}")
-
+        # If an explicit model was injected (e.g. test fake encoder), check dimension immediately
         if faiss_index is not None and loaded_model is not None:
             dim_getter = getattr(loaded_model, "get_embedding_dimension", None)
             if dim_getter is None:
@@ -153,12 +195,8 @@ class FaissVectorRetriever:
             embedding_model=loaded_model,
             model_name=model_name,
             init_error="; ".join(errors) if errors else None,
+            allow_download=allow_download,
         )
-        if retriever.available:
-            try:
-                _EMBED_EXECUTOR.submit(retriever._encode_uncached, "memora warmup").result()
-            except Exception:
-                pass
         return retriever
 
     @property
@@ -168,8 +206,10 @@ class FaissVectorRetriever:
 
     @property
     def embedding_available(self) -> bool:
-        """Whether the query embedding model is loaded."""
-        return self.embedding_model is not None
+        """Whether the query embedding model is loaded or ready for lazy loading."""
+        if self._embedding_model is not None:
+            return True
+        return self.init_error is None and self.index_loaded
 
     @property
     def available(self) -> bool:
@@ -190,19 +230,42 @@ class FaissVectorRetriever:
         }
 
     def _encode_uncached(self, text: str) -> np.ndarray:
+        model = self.embedding_model
+        if model is None:
+            raise RuntimeError(f"Embedding model '{self.model_name}' could not be loaded: {self.init_error}")
+
         try:
-            query_vec = self.embedding_model.encode(
-                [text],
-                convert_to_numpy=True,
-                normalize_embeddings=True,
-                show_progress_bar=False,
-            )
-        except TypeError:
-            query_vec = self.embedding_model.encode(
-                [text],
-                convert_to_numpy=True,
-                normalize_embeddings=True,
-            )
+            import torch
+            with torch.inference_mode():
+                try:
+                    query_vec = model.encode(
+                        [text],
+                        convert_to_numpy=True,
+                        normalize_embeddings=True,
+                        show_progress_bar=False,
+                        batch_size=16,
+                    )
+                except TypeError:
+                    query_vec = model.encode(
+                        [text],
+                        convert_to_numpy=True,
+                        normalize_embeddings=True,
+                    )
+        except ImportError:
+            try:
+                query_vec = model.encode(
+                    [text],
+                    convert_to_numpy=True,
+                    normalize_embeddings=True,
+                    show_progress_bar=False,
+                    batch_size=16,
+                )
+            except TypeError:
+                query_vec = model.encode(
+                    [text],
+                    convert_to_numpy=True,
+                    normalize_embeddings=True,
+                )
         query_arr = np.asarray(query_vec, dtype="float32")
         if query_arr.ndim == 1:
             query_arr = query_arr.reshape(1, -1)

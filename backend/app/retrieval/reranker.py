@@ -11,12 +11,24 @@ logger = logging.getLogger(__name__)
 def _load_cross_encoder(model_name: str, *, allow_download: bool) -> tuple[Any | None, str | None]:
     """Load CrossEncoder locally first without forcing large network downloads."""
     import os
+
+    try:
+        import torch
+        torch.set_num_threads(1)
+        if hasattr(torch, "set_num_interop_threads"):
+            try:
+                torch.set_num_interop_threads(1)
+            except RuntimeError:
+                pass
+    except Exception:
+        pass
+
     from sentence_transformers import CrossEncoder
 
     cache_folder = os.getenv("SENTENCE_TRANSFORMERS_HOME") or os.getenv("HF_HOME")
 
     try:
-        model = CrossEncoder(model_name, cache_folder=cache_folder, local_files_only=True)
+        model = CrossEncoder(model_name, cache_folder=cache_folder, device="cpu", local_files_only=True)
         return model, None
     except Exception as local_exc:
         if not allow_download:
@@ -29,7 +41,7 @@ def _load_cross_encoder(model_name: str, *, allow_download: bool) -> tuple[Any |
             return None, str(local_exc)
 
     try:
-        model = CrossEncoder(model_name, cache_folder=cache_folder, local_files_only=False)
+        model = CrossEncoder(model_name, cache_folder=cache_folder, device="cpu", local_files_only=False)
         return model, None
     except Exception as exc:
         logger.warning("Failed to load Cross-Encoder '%s': %s", model_name, exc)
@@ -45,10 +57,43 @@ class CrossEncoderReranker:
         model: Any | None,
         model_name: str,
         init_error: str | None = None,
+        allow_download: bool = False,
     ) -> None:
-        self.model = model
+        self._model = model
         self.model_name = model_name
         self.init_error = init_error
+        self.allow_download = allow_download
+        import threading
+        self._model_lock = threading.Lock()
+
+    @property
+    def model(self) -> Any | None:
+        """Return CrossEncoder instance, lazy-loading on first access if needed."""
+        if self._model is not None:
+            return self._model
+        with self._model_lock:
+            if self._model is not None:
+                return self._model
+            if self.init_error or not self.model_name:
+                return None
+            logger.info("Lazy-loading CrossEncoder reranker model: %s (CPU)", self.model_name)
+            loaded, err = _load_cross_encoder(
+                self.model_name,
+                allow_download=self.allow_download,
+            )
+            if err:
+                self.init_error = f"Cross-Encoder unavailable: {err}"
+                logger.warning(
+                    "Cross-Encoder lazy-load failed, using hybrid RRF order fallback: %s",
+                    err,
+                )
+                return None
+            self._model = loaded
+            return self._model
+
+    @model.setter
+    def model(self, value: Any | None) -> None:
+        self._model = value
 
     @classmethod
     def from_config(
@@ -58,17 +103,19 @@ class CrossEncoderReranker:
         allow_download: bool = False,
         model: Any | None = None,
     ) -> "CrossEncoderReranker":
-        """Create reranker instance from local cache or injected model."""
+        """Create reranker instance from injected model or prepare for lazy loading."""
         if model is not None:
-            return cls(model=model, model_name=model_name, init_error=None)
+            return cls(model=model, model_name=model_name, init_error=None, allow_download=allow_download)
 
-        loaded, error = _load_cross_encoder(model_name, allow_download=allow_download)
-        return cls(model=loaded, model_name=model_name, init_error=error)
+        # Defer loading until first rerank() invocation
+        return cls(model=None, model_name=model_name, init_error=None, allow_download=allow_download)
 
     @property
     def available(self) -> bool:
-        """Whether Cross-Encoder scoring is available."""
-        return self.model is not None
+        """Whether Cross-Encoder scoring is available or ready for lazy loading."""
+        if self._model is not None:
+            return True
+        return self.init_error is None and bool(self.model_name)
 
     def diagnostics(self) -> dict[str, Any]:
         """Return safe reranker availability and fallback diagnostics."""
@@ -99,9 +146,22 @@ class CrossEncoderReranker:
                 item["reranked"] = False
             return working[:top_k], False
 
+        model = self.model
+        if model is None:
+            for idx, item in enumerate(working[:top_k], start=1):
+                item["rerank_score"] = None
+                item["final_rank"] = idx
+                item["reranked"] = False
+            return working[:top_k], False
+
         pairs = [(query, str(item.get("content") or "")) for item in working]
         try:
-            scores = self.model.predict(pairs)
+            try:
+                import torch
+                with torch.inference_mode():
+                    scores = model.predict(pairs, batch_size=16, show_progress_bar=False)
+            except (ImportError, TypeError):
+                scores = model.predict(pairs)
             for item, score in zip(working, scores):
                 item["rerank_score"] = float(score)
                 item["reranked"] = True

@@ -1,3 +1,5 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 # Web API & Validation
 fastapi==0.162.0
 uvicorn==0.54.0
@@ -19,10 +21,12 @@ itsdangerous==2.2.0
 neo4j==6.3.1
 networkx==3.6.1
 
+# PyTorch CPU (Official CPU-only binary wheel; excludes CUDA/cuDNN/NCCL GPU libraries)
+torch==2.14.1+cpu
+
 # Vector Retrieval, Lexical Search & Reranking
 faiss-cpu==1.15.1
 sentence-transformers==6.1.0
-torch==2.14.1
 transformers==5.18.0
 rank-bm25==0.2.2
 
@@ -35,6 +39,3 @@ pandas==3.0.6
 pyarrow==25.0.1
 scikit-learn==1.9.1
 scipy==1.17.1
-
-# Testing
-pytest>=8.3.0,<10.0.0
