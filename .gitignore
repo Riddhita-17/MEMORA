@@ -70,12 +70,20 @@ backend/models/*.index
 backend/models/*.npy
 backend/models/*.faiss
 
+# Whitelist curated benchmark retrieval index & mapping
+!backend/models/MEMORA_faiss.index
+!backend/models/MEMORA_faiss_mapping.csv
+
 # ------------------------------------------------------------------------------
 # 5. Generated Large Binary Corpus Tables
 # ------------------------------------------------------------------------------
 *.parquet
 backend/data/*.parquet
 data/*.parquet
+
+# Whitelist curated seed benchmark chunks and cleaned document corpus
+!backend/data/MEMORA_chunks.parquet
+!backend/data/MEMORA_cleaned_documents.parquet
 
 # Note: Curated Knowledge Graph CSVs are PRESERVED and tracked:
 # - backend/data/MEMORA_graph_entities.csv
