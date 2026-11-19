@@ -1,0 +1,30 @@
+# Git and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Environment files and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Python virtual environment and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+backend/.venv/
+backend/.pytest_cache/
+
+# Node.js and frontend build caches
+frontend/node_modules/
+frontend/dist/
+frontend/.npm/
+
+# Development outbox emails and backups
+backend/instance/dev_emails/
+backend/instance/backups/

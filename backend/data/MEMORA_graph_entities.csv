@@ -1,0 +1,28 @@
+entity_id,surface_form,canonical_name,entity_type,confidence,composite_entity,validation_status,validation_reason,source_relationship,source_document,source_doc_id,normalization_method
+E001,Solution Engineer (SE),Solution Engineer,ROLE,HIGH,True,ACCEPT,approved_canonical_entity,RESPONSIBLE_FOR,Go-Live Protocols: Cross-Org Communications & Escalation,dsid_9c8cb10d65324c03a8ededbd98c1b058,rule_based
+E002,Support,Support,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Slack Bridge and Incident Channel Conventions (Support Escalations),dsid_0b129c86cc6240b088a137d6634eef25,rule_based
+E003,Incident Commander (IC),Incident Commander,ROLE,HIGH,True,ACCEPT,approved_canonical_entity,OWNS,Emergency rollback: Serving Runtime (Hosted + Dedicated),dsid_f6e3b7ad413142019dbb5a5fed07f548,rule_based
+E004,Model Owner (secondary),Model Owner,ROLE,HIGH,True,ACCEPT,approved_canonical_entity,RESPONSIBLE_FOR,Probe heatmap -> rollout decision protocol,dsid_b4bd83b46612452e858bc02b380082e2,rule_based
+E005,SRE on-call,SRE,ROLE,HIGH,False,ACCEPT,valid,OWNS,Runbook: Burst Pool Overload Mitigation (Dedicated Burst Capacity),dsid_6574ec5483bb44d39fca9eb57d75d0af,rule_based
+E006,Fleet/Infrastructure (Vanessa Ortiz / Keiko Yamamoto on-call rotations),Fleet/Infrastructure (Vanessa Ortiz / Keiko Yamamoto on-call rotations),DEPARTMENT,HIGH,True,REVIEW,composite_entity_requires_manual_review,OWNS,Runbook: Burst Pool Overload Mitigation (Dedicated Burst Capacity),dsid_6574ec5483bb44d39fca9eb57d75d0af,rule_based
+E007,Customer,Customer,ACTOR,HIGH,False,ACCEPT,valid,OWNS,Guide: configure customer-managed audit log export (Private deployments),dsid_eba5d122d7244ffbb6c20a2487aa1017,rule_based
+E008,Customer Success,Customer Success,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Status Page and Incident Comms: Guidance for Rollout-Related Issues,dsid_2dab968306594149a14ef27b2a1641d1,rule_based
+E009,Redwood,Redwood,ORGANIZATION,HIGH,False,ACCEPT,valid,RESPONSIBLE_FOR,Customer Incident Comms Alignment (Support ↔ Slack Bridge ↔ Status Page),dsid_85ade33e53334639be778b9c7aabe637,rule_based
+E010,router-admin,router-admin,TECHNOLOGY,HIGH,False,ACCEPT,valid,MANAGES,GPU Warm-Pool Cross-Account Handoff Runbook (2025),dsid_9f2e6aa7f6c14b1db1c6f922a1d4b4d7,rule_based
+E011,Finance (RevRec),Finance (RevRec),DEPARTMENT,HIGH,True,ACCEPT,approved_canonical_entity,OWNS,Marketplace RevRec & Invoicing Notes (AWS + GCP),dsid_dbd29f9393f149fbb696c9a5614dc875,rule_based
+E012,Billing Engineering,Billing Engineering,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Marketplace RevRec & Invoicing Notes (AWS + GCP),dsid_dbd29f9393f149fbb696c9a5614dc875,rule_based
+E013,Partnerships,Partnerships,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Marketplace RevRec & Invoicing Notes (AWS + GCP),dsid_dbd29f9393f149fbb696c9a5614dc875,rule_based
+E014,Gateway,Gateway,TECHNOLOGY,HIGH,False,ACCEPT,valid,OWNS,ADR-015: Admission control layering for hosted overload protection (Gateway vs Routing vs Runtime),dsid_d32eb5051b554e038222c3bf399acef8,rule_based
+E015,Routing,Routing,TECHNOLOGY,HIGH,False,ACCEPT,valid,OWNS,ADR-015: Admission control layering for hosted overload protection (Gateway vs Routing vs Runtime),dsid_d32eb5051b554e038222c3bf399acef8,rule_based
+E016,Runtime,Runtime,TECHNOLOGY,HIGH,False,ACCEPT,valid,OWNS,ADR-015: Admission control layering for hosted overload protection (Gateway vs Routing vs Runtime),dsid_d32eb5051b554e038222c3bf399acef8,rule_based
+E017,Standards,Standards,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Quantization Profile Compatibility & Fallback Standard (Route-level Enablement),dsid_a6efecc786c9436499eb000b8489ae52,rule_based
+E018,Platform Control Plane + Routing,Platform Control Plane + Routing,TECHNOLOGY,HIGH,True,REVIEW,composite_entity_requires_manual_review,OWNS,Quantization Profile Compatibility & Fallback Standard (Route-level Enablement),dsid_a6efecc786c9436499eb000b8489ae52,rule_based
+E019,Serving Runtime,Serving Runtime,TECHNOLOGY,HIGH,False,ACCEPT,valid,OWNS,Quantization Profile Compatibility & Fallback Standard (Route-level Enablement),dsid_a6efecc786c9436499eb000b8489ae52,rule_based
+E020,Infra team,Infra team,DEPARTMENT,HIGH,False,ACCEPT,valid,MANAGES,Employee Lifecycle Operating Manual,dsid_5323aeb9f89042c9a62505d409c4d94a,rule_based
+E021,People Ops,People Ops,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Cross-role Tool Access Governance and Self-Service Handbook,dsid_d7f0edbaa28147da807b5b85ea495bd1,rule_based
+E022,Kevin,Kevin,PERSON,HIGH,False,ACCEPT,valid,WORKS_ON,"Security review - Private upgrades: audit logs, backup encryption, rollback evidence (Cascade)",dsid_05faa1ab6427403888a06d7083c7f0a9,rule_based
+E023,eng-applied-ml,eng-applied-ml,DEPARTMENT,HIGH,False,ACCEPT,valid,OWNS,Embedding Robustness: Noise & Length Probe Suite,dsid_ae7131f5d64f4f37af677f702dc60d2b,rule_based
+E024,Secondary (Sam),Secondary,ROLE,HIGH,True,ACCEPT,normalized_composite_name,OWNS,eng-oncall,dsid_96e315a4f8644c8bbafe05c2e0c0b775,rule_based
+E025,CSM,CSM,ROLE,HIGH,False,ACCEPT,valid,OWNS,Slack Bridge and Incident Channel Conventions (Support Escalations),dsid_0b129c86cc6240b088a137d6634eef25,rule_based
+E026,Product Manager for inference,Product Manager for inference,ROLE,HIGH,False,ACCEPT,valid,REVIEWS,Support Process: Customer Communications Requirements for Model Rollouts,dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c,manual_evidence_review
+E027,Security,Security,DEPARTMENT,HIGH,False,ACCEPT,valid,REVIEWS,Support Process: Customer Communications Requirements for Model Rollouts,dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c,manual_evidence_review

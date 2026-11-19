@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 440" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <text x="375.0" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Ablation Quality vs Latency Frontier</text>
+  <text x="375.0" y="56" text-anchor="middle" font-size="13" fill="#64748b">Retrieval Quality (MRR, Y-axis) vs Median Latency (ms, X-axis)</text>
+  <line x1="80.0" y1="70" x2="80.0" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="80.0" y="390" text-anchor="middle" font-size="11" fill="#64748b">0 ms</text>
+  <line x1="183.33333333333331" y1="70" x2="183.33333333333331" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="183.33333333333331" y="390" text-anchor="middle" font-size="11" fill="#64748b">10 ms</text>
+  <line x1="286.66666666666663" y1="70" x2="286.66666666666663" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="286.66666666666663" y="390" text-anchor="middle" font-size="11" fill="#64748b">20 ms</text>
+  <line x1="390.0" y1="70" x2="390.0" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="390.0" y="390" text-anchor="middle" font-size="11" fill="#64748b">30 ms</text>
+  <line x1="493.3333333333333" y1="70" x2="493.3333333333333" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="493.3333333333333" y="390" text-anchor="middle" font-size="11" fill="#64748b">40 ms</text>
+  <line x1="596.6666666666667" y1="70" x2="596.6666666666667" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="596.6666666666667" y="390" text-anchor="middle" font-size="11" fill="#64748b">50 ms</text>
+  <line x1="700.0" y1="70" x2="700.0" y2="370" stroke="#f1f5f9" stroke-width="1" />
+  <text x="700.0" y="390" text-anchor="middle" font-size="11" fill="#64748b">60 ms</text>
+  <line x1="80" y1="370.0" x2="700" y2="370.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="374.0" text-anchor="end" font-size="11" fill="#64748b">0.0</text>
+  <line x1="80" y1="310.0" x2="700" y2="310.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="314.0" text-anchor="end" font-size="11" fill="#64748b">0.2</text>
+  <line x1="80" y1="250.0" x2="700" y2="250.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="254.0" text-anchor="end" font-size="11" fill="#64748b">0.4</text>
+  <line x1="80" y1="190.0" x2="700" y2="190.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="194.0" text-anchor="end" font-size="11" fill="#64748b">0.6</text>
+  <line x1="80" y1="130.0" x2="700" y2="130.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="134.0" text-anchor="end" font-size="11" fill="#64748b">0.8</text>
+  <line x1="80" y1="70.0" x2="700" y2="70.0" stroke="#e2e8f0" stroke-width="1" />
+  <text x="68" y="74.0" text-anchor="end" font-size="11" fill="#64748b">1.0</text>
+  <circle cx="381.8" cy="199.2" r="12" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6" stroke-width="3" />
+  <circle cx="381.8" cy="199.2" r="5" fill="#3b82f6" />
+  <text x="381.8" y="181.2" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">FAISS Only</text>
+  <text x="381.8" y="195.2" text-anchor="middle" font-size="10" fill="#64748b">MRR: 0.57 | 29.2ms</text>
+  <circle cx="362.5" cy="136.0" r="12" fill="#10b981" fill-opacity="0.25" stroke="#10b981" stroke-width="3" />
+  <circle cx="362.5" cy="136.0" r="5" fill="#10b981" />
+  <text x="362.5" y="160.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">BM25 Only</text>
+  <text x="362.5" y="174.0" text-anchor="middle" font-size="10" fill="#64748b">MRR: 0.78 | 27.3ms</text>
+  <circle cx="436.8" cy="136.7" r="12" fill="#8b5cf6" fill-opacity="0.25" stroke="#8b5cf6" stroke-width="3" />
+  <circle cx="436.8" cy="136.7" r="5" fill="#8b5cf6" />
+  <text x="436.8" y="118.7" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Hybrid</text>
+  <text x="436.8" y="132.7" text-anchor="middle" font-size="10" fill="#64748b">MRR: 0.78 | 34.5ms</text>
+  <circle cx="626.4" cy="127.9" r="12" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="3" />
+  <circle cx="626.4" cy="127.9" r="5" fill="#f59e0b" />
+  <text x="626.4" y="151.9" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Hybrid + KG</text>
+  <text x="626.4" y="165.9" text-anchor="middle" font-size="10" fill="#64748b">MRR: 0.81 | 52.9ms</text>
+</svg>

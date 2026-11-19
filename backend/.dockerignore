@@ -1,0 +1,21 @@
+# Virtual environment and local caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Version control and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Local database ephemeral logs and backups (preserves memora_accounts.db and uploads/)
+instance/dev_emails/
+instance/backups/
+*.log
+.env
+.env.*

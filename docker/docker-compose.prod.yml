@@ -1,0 +1,97 @@
+# ==============================================================================
+# MEMORA Production Docker Compose
+# ==============================================================================
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    image: memora-backend:latest
+    container_name: memora_backend
+    restart: unless-stopped
+    environment:
+      - MEMORA_ENV=production
+      - MEMORA_SECRET_KEY=${MEMORA_SECRET_KEY}
+      - MEMORA_FRONTEND_BASE_URL=${MEMORA_FRONTEND_BASE_URL}
+      - MEMORA_CORS_ORIGINS=${MEMORA_CORS_ORIGINS}
+      - MEMORA_REQUIRE_EMAIL_VERIFICATION=${MEMORA_REQUIRE_EMAIL_VERIFICATION:-true}
+      - MEMORA_EMAIL_MODE=${MEMORA_EMAIL_MODE:-smtp}
+      - MEMORA_SMTP_HOST=${MEMORA_SMTP_HOST}
+      - MEMORA_SMTP_PORT=${MEMORA_SMTP_PORT:-587}
+      - MEMORA_SMTP_USERNAME=${MEMORA_SMTP_USERNAME}
+      - MEMORA_SMTP_PASSWORD=${MEMORA_SMTP_PASSWORD}
+      - MEMORA_SMTP_USE_TLS=${MEMORA_SMTP_USE_TLS:-true}
+      - MEMORA_SMTP_USE_SSL=${MEMORA_SMTP_USE_SSL:-false}
+      - MEMORA_LOG_FORMAT=json
+      - MEMORA_TRUSTED_PROXIES=frontend,127.0.0.1,::1,172.16.0.0/12,10.0.0.0/8
+      - MEMORA_RATE_LIMIT_BACKEND=${MEMORA_RATE_LIMIT_BACKEND:-in_memory}
+      - MEMORA_REDIS_URL=${MEMORA_REDIS_URL:-redis://redis:6379/0}
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-qwen/qwen3.8-27b}
+      - NEO4J_URI=${NEO4J_URI:-neo4j://127.0.0.1:7687}
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-}
+      - NEO4J_DATABASE=${NEO4J_DATABASE:-neo4j}
+    volumes:
+      # Persistent SQLite database volume (survives restarts, hot backups stored here)
+      - memora_sqlite_data:/app/instance
+      # Model & FAISS index storage (prevents re-downloading embeddings)
+      - memora_model_data:/app/models
+      # Curated corpus data
+      - memora_corpus_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    networks:
+      - memora_net
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    image: memora-frontend:latest
+    container_name: memora_frontend
+    restart: unless-stopped
+    ports:
+      - "${PORT:-80}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - memora_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: memora_redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    volumes:
+      - memora_redis_data:/data
+    networks:
+      - memora_net
+    profiles:
+      - multi-worker
+
+volumes:
+  memora_sqlite_data:
+    name: memora_sqlite_data
+  memora_model_data:
+    name: memora_model_data
+  memora_corpus_data:
+    name: memora_corpus_data
+  memora_redis_data:
+    name: memora_redis_data
+
+networks:
+  memora_net:
+    name: memora_net

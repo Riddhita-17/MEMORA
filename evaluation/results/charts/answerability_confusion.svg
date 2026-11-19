@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 420" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <text x="375.0" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Answerability Classification &amp; Abstention Accuracy</text>
+  <text x="375.0" y="56" text-anchor="middle" font-size="13" fill="#64748b">Accuracy percentage by question category across 30 evaluation queries</text>
+  <line x1="80" y1="350.0" x2="710" y2="350.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="0" />
+  <text x="68" y="354.0" text-anchor="end" font-size="11" fill="#64748b">0%</text>
+  <line x1="80" y1="294.0" x2="710" y2="294.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68" y="298.0" text-anchor="end" font-size="11" fill="#64748b">20%</text>
+  <line x1="80" y1="238.0" x2="710" y2="238.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68" y="242.0" text-anchor="end" font-size="11" fill="#64748b">40%</text>
+  <line x1="80" y1="182.0" x2="710" y2="182.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68" y="186.0" text-anchor="end" font-size="11" fill="#64748b">60%</text>
+  <line x1="80" y1="126.0" x2="710" y2="126.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68" y="130.0" text-anchor="end" font-size="11" fill="#64748b">80%</text>
+  <line x1="80" y1="70.0" x2="710" y2="70.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+  <text x="68" y="74.0" text-anchor="end" font-size="11" fill="#64748b">100%</text>
+  <rect x="108.3" y="70.0" width="69.3" height="280.0" rx="4" fill="#3b82f6" />
+  <text x="143.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">100.0%</text>
+  <text x="143.0" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Single Doc</text>
+  <text x="143.0" y="388" text-anchor="middle" font-size="10" fill="#64748b">(6/6)</text>
+  <rect x="234.3" y="70.0" width="69.3" height="280.0" rx="4" fill="#8b5cf6" />
+  <text x="269.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">100.0%</text>
+  <text x="269.0" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Multi-Doc</text>
+  <text x="269.0" y="388" text-anchor="middle" font-size="10" fill="#64748b">(6/6)</text>
+  <rect x="360.4" y="70.0" width="69.3" height="280.0" rx="4" fill="#10b981" />
+  <text x="395.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">100.0%</text>
+  <text x="395.0" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">KG Answerable</text>
+  <text x="395.0" y="388" text-anchor="middle" font-size="10" fill="#64748b">(6/6)</text>
+  <rect x="486.4" y="70.0" width="69.3" height="280.0" rx="4" fill="#f59e0b" />
+  <text x="521.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">100.0%</text>
+  <text x="521.0" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Partially Ans.</text>
+  <text x="521.0" y="388" text-anchor="middle" font-size="10" fill="#64748b">(6/6)</text>
+  <rect x="612.4" y="70.0" width="69.3" height="280.0" rx="4" fill="#06b6d4" />
+  <text x="647.0" y="64.0" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">100.0%</text>
+  <text x="647.0" y="372" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Abstention (Unans.)</text>
+  <text x="647.0" y="388" text-anchor="middle" font-size="10" fill="#64748b">(6/6)</text>
+</svg>

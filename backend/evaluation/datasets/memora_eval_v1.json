@@ -1,0 +1,625 @@
+{
+  "version": "1.1.0",
+  "name": "MEMORA Evaluation Benchmark v1",
+  "description": "Reproducible benchmark dataset for evaluating retrieval, grounded QA, and abstention across the MEMORA corpus and Knowledge Graph.",
+  "total_queries": 30,
+  "categories": {
+    "single_document_answerable": 6,
+    "multi_document_answerable": 6,
+    "knowledge_graph_answerable": 6,
+    "partially_answerable": 6,
+    "unanswerable_abstention": 6
+  },
+  "items": [
+    {
+      "id": "eval_01",
+      "category": "single_document_answerable",
+      "question": "What is the go/no-go checklist required before upgrading an enterprise Redwood Private deployment?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Required go/no-go gate defining minimum validations, evidence, and sign-offs",
+        "Target environment pre-checks covering CPU, GPU, RAM, and disk capacity",
+        "Backup validation of configuration, manifests, and state snapshots",
+        "Rollback procedure readiness and verified communication plan"
+      ],
+      "gold_doc_ids": ["dsid_4bb945f3de9b4f6aa834d2941fae625f"],
+      "gold_chunk_ids": [
+        "dsid_4bb945f3de9b4f6aa834d2941fae625f_chunk_1",
+        "dsid_4bb945f3de9b4f6aa834d2941fae625f_chunk_2"
+      ],
+      "gold_kg_entities": ["Redwood", "Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "This checklist is the required go/no-go gate for upgrading an enterprise Redwood Private deployment (VPC or on-prem). It defines the minimum validations, evidence, and sign-offs required."
+      ],
+      "methodology_notes": "Directly grounded in dsid_4bb945f3de9b4f6aa834d2941fae625f (Private Deployments: Upgrade Go/No-Go Checklist (Enterprise))."
+    },
+    {
+      "id": "eval_02",
+      "category": "single_document_answerable",
+      "question": "What are the rollback semantics and hook contracts for Redwood Private upgrades?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Reverting Helm releases to previous chart and application versions",
+        "Restoring config and state from pre-upgrade snapshots",
+        "Pre-rollback and post-rollback hook contracts executed by installer",
+        "Guarantees that no irreversible schema changes occurred before rollback"
+      ],
+      "gold_doc_ids": ["dsid_57a712a7419d4e84bccfcf08c8c010a5"],
+      "gold_chunk_ids": [
+        "dsid_57a712a7419d4e84bccfcf08c8c010a5_chunk_1",
+        "dsid_57a712a7419d4e84bccfcf08c8c010a5_chunk_2"
+      ],
+      "gold_kg_entities": ["Redwood", "Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Rollback is supported via: Reverting Helm releases to previous chart/app versions; Restoring config/state from snapshots."
+      ],
+      "methodology_notes": "Directly grounded in dsid_57a712a7419d4e84bccfcf08c8c010a5 (Rollback semantics and hooks (Redwood Private upgrades))."
+    },
+    {
+      "id": "eval_03",
+      "category": "single_document_answerable",
+      "question": "What is the backup and restore strategy used by Redwood Private during upgrades and rollbacks?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Safe-by-default upgrade philosophy with pre-upgrade snapshot capture",
+        "Backup of Helm release metadata, values, and manifests",
+        "State database and configuration backup before schema migrations",
+        "Fast restore paths restoring deployment to previous known good state"
+      ],
+      "gold_doc_ids": ["dsid_c5848fca4e1c4cc48164aa3e53e5741b"],
+      "gold_chunk_ids": [
+        "dsid_c5848fca4e1c4cc48164aa3e53e5741b_chunk_1",
+        "dsid_c5848fca4e1c4cc48164aa3e53e5741b_chunk_2"
+      ],
+      "gold_kg_entities": ["Redwood", "Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "The goal is to make upgrades safe-by-default by exporting helm get values, helm get manifest, and state snapshots."
+      ],
+      "methodology_notes": "Directly grounded in dsid_c5848fca4e1c4cc48164aa3e53e5741b (Redwood Private: Backup and Restore Strategy (Upgrade + Rollback))."
+    },
+    {
+      "id": "eval_04",
+      "category": "single_document_answerable",
+      "question": "How should operators detect, diagnose, and mitigate burst pool overload events for Dedicated Burst Capacity?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Identify top talkers (tenants) driving saturation",
+        "Analyze denial reason codes and burst pool metrics",
+        "Enforce temporary tenant rate limits or shed excess burst traffic",
+        "Coordinate with on-call rotations for pool capacity expansion"
+      ],
+      "gold_doc_ids": ["dsid_6574ec5483bb44d39fca9eb57d75d0af"],
+      "gold_chunk_ids": [
+        "dsid_6574ec5483bb44d39fca9eb57d75d0af_chunk_1",
+        "dsid_6574ec5483bb44d39fca9eb57d75d0af_chunk_2"
+      ],
+      "gold_kg_entities": ["SRE", "Fleet/Infrastructure"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Burst pool overload is detected by monitoring saturation dashboards and identifying top talker tenants driving load."
+      ],
+      "methodology_notes": "Directly grounded in dsid_6574ec5483bb44d39fca9eb57d75d0af (Runbook: Burst Pool Overload Mitigation (Dedicated Burst Capacity))."
+    },
+    {
+      "id": "eval_05",
+      "category": "single_document_answerable",
+      "question": "Why do internal console permissions fail after an Okta issuer domain swap, and what is the root cause?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Access Request approvals show 'Granted' in console but return 403 on target service",
+        "Grants are stored under composite key of (principal_id, issuer)",
+        "When issuer domain changes, existing grants remain under old issuer namespace",
+        "Provisioning call attempts to read grants using new issuer assertion and finds no matches"
+      ],
+      "gold_doc_ids": ["dsid_37c24c697d9d462fad0e3afeeea9d8c0"],
+      "gold_chunk_ids": [
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0_chunk_1",
+        "dsid_37c24c697d9d462fad0e3afeeea9d8c0_chunk_2"
+      ],
+      "gold_kg_entities": ["Okta"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "When issuer changes, previously-created grants are still stored under old issuer namespace; provisioning call attempts to read grants using issuer from assertion."
+      ],
+      "methodology_notes": "Directly grounded in dsid_37c24c697d9d462fad0e3afeeea9d8c0 (Access approved but console permissions not provisioned after Okta issuer domain swap)."
+    },
+    {
+      "id": "eval_06",
+      "category": "single_document_answerable",
+      "question": "What data retention and log access models were discussed during the jurisdictional hosting exploration with Hearthstone Mutual?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Per-customer retention configurations",
+        "Hosted tier keeps short-term raw logs for debugging then redacts",
+        "Dedicated and jurisdictional hosting provides customer-controlled retention windows",
+        "Restricted access to operational logs with compliance audit support"
+      ],
+      "gold_doc_ids": ["dsid_c637bbc9afd344e6aebde62826284a06"],
+      "gold_chunk_ids": [
+        "dsid_c637bbc9afd344e6aebde62826284a06_chunk_1",
+        "dsid_c637bbc9afd344e6aebde62826284a06_chunk_2"
+      ],
+      "gold_kg_entities": ["Customer"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "we have per-customer retention configs. by default hosted keeps short-term raw logs for debugging then redacts. dedicated provides customer-scoped retention."
+      ],
+      "methodology_notes": "Directly grounded in dsid_c637bbc9afd344e6aebde62826284a06 (Jurisdictional hosting exploration with Hearthstone Mutual)."
+    },
+    {
+      "id": "eval_07",
+      "category": "multi_document_answerable",
+      "question": "How do rollback semantics and backup/restore strategies coordinate to ensure safe-by-default execution during a failed Redwood Private upgrade?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Pre-upgrade backup snapshots of Helm values and manifests provide reproducible target state",
+        "Rollback hooks trigger deterministic chart revert without data loss",
+        "State database rollback depends on pre-migration snapshot IDs",
+        "Guarantees no irreversible schema changes are executed before backup confirmation"
+      ],
+      "gold_doc_ids": [
+        "dsid_57a712a7419d4e84bccfcf08c8c010a5",
+        "dsid_c5848fca4e1c4cc48164aa3e53e5741b"
+      ],
+      "gold_chunk_ids": [
+        "dsid_57a712a7419d4e84bccfcf08c8c010a5_chunk_1",
+        "dsid_c5848fca4e1c4cc48164aa3e53e5741b_chunk_1"
+      ],
+      "gold_kg_entities": ["Redwood", "Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Rollback is supported via reverting Helm releases to previous chart versions and restoring state from snapshots.",
+        "The goal is to make upgrades safe-by-default by exporting helm release metadata and state snapshots."
+      ],
+      "methodology_notes": "Synthesizes rollback contract hooks (dsid_57a712a7419d4e84bccfcf08c8c010a5) with backup/restore strategies (dsid_c5848fca4e1c4cc48164aa3e53e5741b)."
+    },
+    {
+      "id": "eval_08",
+      "category": "multi_document_answerable",
+      "question": "What were Cascade Financial Group's security compliance requirements and escalation concerns regarding Private deployment rollback guarantees?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Cascade required SOX-aligned audit logs, backup encryption evidence, and rollback guarantees",
+        "Escalated concerns regarding upgrade support coverage during off-hours maintenance",
+        "Established Saturday 1:00-4:00am ET maintenance window",
+        "Requested dedicated SRE coverage and verified rollback runbook execution"
+      ],
+      "gold_doc_ids": [
+        "dsid_05faa1ab6427403888a06d7083c7f0a9",
+        "dsid_c6a6396159964deeb021d646eaaf2b0c"
+      ],
+      "gold_chunk_ids": [
+        "dsid_05faa1ab6427403888a06d7083c7f0a9_chunk_1",
+        "dsid_c6a6396159964deeb021d646eaaf2b0c_chunk_1"
+      ],
+      "gold_kg_entities": ["Private", "SRE"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Cascade walked through audit/compliance evidence requirements for Private upgrades with an eye toward SOX-ish controls.",
+        "Escalation: Rollback guarantees + upgrade support coverage for Redwood Private (Cascade Financial Group)."
+      ],
+      "methodology_notes": "Synthesizes security audit notes (dsid_05faa1ab6427403888a06d7083c7f0a9) with support escalation exchange (dsid_c6a6396159964deeb021d646eaaf2b0c)."
+    },
+    {
+      "id": "eval_09",
+      "category": "multi_document_answerable",
+      "question": "How do customer tier SLA policies map to communication channels and customer update ownership during support escalations?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Hosted tier updates are owned by Support via support ticket portal",
+        "Dedicated/Private/Enterprise accounts receive updates via CSM and shared Slack bridge channels",
+        "Response time and resolution SLOs differ by tier",
+        "Support engineers join incident channels to provide technical escalation support"
+      ],
+      "gold_doc_ids": [
+        "dsid_2dc6ac1e1db14588913165002c062961",
+        "dsid_0b129c86cc6240b088a137d6634eef25"
+      ],
+      "gold_chunk_ids": [
+        "dsid_2dc6ac1e1db14588913165002c062961_chunk_1",
+        "dsid_0b129c86cc6240b088a137d6634eef25_chunk_1"
+      ],
+      "gold_kg_entities": ["Support", "CSM"],
+      "gold_kg_relationships": ["CSM OWNS customer updates for Dedicated/Private/Enterprise accounts, with Support support"],
+      "gold_evidence_snippets": [
+        "Support owns customer updates in the SUP ticket for Hosted/self-serve.",
+        "CSM owns customer updates for Dedicated/Private/Enterprise accounts with Support support."
+      ],
+      "methodology_notes": "Synthesizes SLA tier documentation (dsid_2dc6ac1e1db14588913165002c062961) with Slack bridge incident conventions (dsid_0b129c86cc6240b088a137d6634eef25)."
+    },
+    {
+      "id": "eval_10",
+      "category": "multi_document_answerable",
+      "question": "What runbooks and alerting procedures govern Day-2 operations when an upgrade alert fires for Redwood Private?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Day-2 runbook details step-by-step upgrade and rollback execution flow",
+        "Upgrade alerts monitor migration lock timeouts, container crash loops, and schema version drift",
+        "Mitigation protocol includes capturing pre-rollback diagnostic bundles",
+        "Explicit criteria for aborting upgrade vs initiating rollback"
+      ],
+      "gold_doc_ids": [
+        "dsid_5094ef74d2e249919de1aa6db7c5d0e7",
+        "dsid_acd1d77ed9044f3691d06a9ccc6bf417"
+      ],
+      "gold_chunk_ids": [
+        "dsid_5094ef74d2e249919de1aa6db7c5d0e7_chunk_1",
+        "dsid_acd1d77ed9044f3691d06a9ccc6bf417_chunk_1"
+      ],
+      "gold_kg_entities": ["Redwood", "Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Runbook: Redwood Private upgrade + rollback (Day-2 Operations).",
+        "Runbook: Upgrade-related alerts and mitigation (Redwood Private)."
+      ],
+      "methodology_notes": "Synthesizes Day-2 upgrade runbook (dsid_5094ef74d2e249919de1aa6db7c5d0e7) with alert mitigation runbook (dsid_acd1d77ed9044f3691d06a9ccc6bf417)."
+    },
+    {
+      "id": "eval_11",
+      "category": "multi_document_answerable",
+      "question": "How are customer-managed audit log export controls coordinated between baseline compliance reporting and operational intake SOPs?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Baseline compliance pack defines required audit event types and retention controls",
+        "Operational intake SOP verifies customer-provided destination credentials (S3 or GCS bucket)",
+        "Security review validates encryption and KMS key policies before enabling export",
+        "Customer assumes destination lifecycle, cost, and long-term retention ownership"
+      ],
+      "gold_doc_ids": [
+        "dsid_d9702f193090461480911352de3d4e49",
+        "dsid_dd0fe40a2c71489793d566e46e95bb93"
+      ],
+      "gold_chunk_ids": [
+        "dsid_d9702f193090461480911352de3d4e49_chunk_1",
+        "dsid_dd0fe40a2c71489793d566e46e95bb93_chunk_1"
+      ],
+      "gold_kg_entities": ["Customer", "Security"],
+      "gold_kg_relationships": ["Customer OWNS the destination lifecycle, cost, and retention"],
+      "gold_evidence_snippets": [
+        "Baseline Compliance Reporting Pack (Customer + Internal Audit).",
+        "SOP: intake and coordination for customer-managed audit log export requests."
+      ],
+      "methodology_notes": "Synthesizes compliance controls (dsid_d9702f193090461480911352de3d4e49) with audit export intake SOP (dsid_dd0fe40a2c71489793d566e46e95bb93)."
+    },
+    {
+      "id": "eval_12",
+      "category": "multi_document_answerable",
+      "question": "What cross-organizational communications and escalation protocol must Solution Engineers and Support follow during customer go-live cutovers?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Solution Engineer is responsible for ingress and API contract verification",
+        "Support coordinates customer communications in dedicated tickets",
+        "Escalation ladder defines threshold for paging Incident Commander",
+        "Go-live war room protocols and handoff documentation between SE and Support"
+      ],
+      "gold_doc_ids": [
+        "dsid_9c8cb10d65324c03a8ededbd98c1b058",
+        "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c"
+      ],
+      "gold_chunk_ids": [
+        "dsid_9c8cb10d65324c03a8ededbd98c1b058_chunk_1",
+        "dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c_chunk_1"
+      ],
+      "gold_kg_entities": ["Solution Engineer", "Support"],
+      "gold_kg_relationships": ["Solution Engineer RESPONSIBLE_FOR ingress, API contract verification"],
+      "gold_evidence_snippets": [
+        "Solution Engineer RESPONSIBLE_FOR ingress, API contract verification.",
+        "Go-Live Protocols: Cross-Org Communications & Escalation."
+      ],
+      "methodology_notes": "Synthesizes go-live protocol (dsid_9c8cb10d65324c03a8ededbd98c1b058) with support communications requirement (dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c)."
+    },
+    {
+      "id": "eval_13",
+      "category": "knowledge_graph_answerable",
+      "question": "According to the Knowledge Graph, who owns customer updates for Dedicated and Private accounts?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "CSM (Customer Success Manager, entity E025) owns customer updates for Dedicated/Private/Enterprise accounts",
+        "Support (entity E002) provides technical support assistance for customer updates"
+      ],
+      "gold_doc_ids": ["dsid_0b129c86cc6240b088a137d6634eef25"],
+      "gold_chunk_ids": ["dsid_0b129c86cc6240b088a137d6634eef25_chunk_1"],
+      "gold_kg_entities": ["CSM", "Support"],
+      "gold_kg_relationships": ["CSM OWNS customer updates for Dedicated/Private/Enterprise accounts, with Support support"],
+      "gold_evidence_snippets": [
+        "CSM OWNS customer updates for Dedicated/Private/Enterprise accounts, with Support support."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R003 and entity E025."
+    },
+    {
+      "id": "eval_14",
+      "category": "knowledge_graph_answerable",
+      "question": "In the Knowledge Graph, who is responsible for the decision to rollback the Serving Runtime and what cadence do they own?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Incident Commander (entity E003) owns the decision to rollback",
+        "Incident Commander owns the communications cadence for the rollback"
+      ],
+      "gold_doc_ids": ["dsid_f6e3b7ad413142019dbb5a5fed07f548"],
+      "gold_chunk_ids": ["dsid_f6e3b7ad413142019dbb5a5fed07f548_chunk_1"],
+      "gold_kg_entities": ["Incident Commander", "Serving Runtime"],
+      "gold_kg_relationships": ["Incident Commander OWNS the decision to rollback and comms cadence"],
+      "gold_evidence_snippets": [
+        "Incident Commander OWNS the decision to rollback and comms cadence."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R005 and entity E003."
+    },
+    {
+      "id": "eval_15",
+      "category": "knowledge_graph_answerable",
+      "question": "Which role is designated in the Knowledge Graph to quickly triage failing model slices and submit patch or rollforward changes?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Model Owner (entity E004) is responsible for quick triage of failing slices",
+        "Model Owner submits patch or rollforward changes"
+      ],
+      "gold_doc_ids": ["dsid_b4bd83b46612452e858bc02b380082e2"],
+      "gold_chunk_ids": ["dsid_b4bd83b46612452e858bc02b380082e2_chunk_1"],
+      "gold_kg_entities": ["Model Owner"],
+      "gold_kg_relationships": ["Model Owner RESPONSIBLE_FOR quick triage of failing slices and submitting patch/rollforward"],
+      "gold_evidence_snippets": [
+        "Model Owner RESPONSIBLE_FOR quick triage of failing slices and submitting patch/rollforward."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R006 and entity E004."
+    },
+    {
+      "id": "eval_16",
+      "category": "knowledge_graph_answerable",
+      "question": "According to the Knowledge Graph, who owns status page message content and communication cadence during rollout-related issues?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Incident Commander (entity E003) owns status page message content",
+        "Incident Commander owns the update cadence during rollout issues"
+      ],
+      "gold_doc_ids": ["dsid_2dab968306594149a14ef27b2a1641d1"],
+      "gold_chunk_ids": ["dsid_2dab968306594149a14ef27b2a1641d1_chunk_1"],
+      "gold_kg_entities": ["Incident Commander", "Redwood"],
+      "gold_kg_relationships": ["Incident Commander OWNS the status page message content and cadence"],
+      "gold_evidence_snippets": [
+        "Incident Commander OWNS the status page message content and cadence."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R010 and entity E003."
+    },
+    {
+      "id": "eval_17",
+      "category": "knowledge_graph_answerable",
+      "question": "Who is responsible for ingress and API contract verification during go-live protocols according to the Knowledge Graph?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Solution Engineer (entity E001) is responsible for ingress verification",
+        "Solution Engineer is responsible for API contract verification"
+      ],
+      "gold_doc_ids": ["dsid_9c8cb10d65324c03a8ededbd98c1b058"],
+      "gold_chunk_ids": ["dsid_9c8cb10d65324c03a8ededbd98c1b058_chunk_1"],
+      "gold_kg_entities": ["Solution Engineer"],
+      "gold_kg_relationships": ["Solution Engineer RESPONSIBLE_FOR ingress, API contract verification"],
+      "gold_evidence_snippets": [
+        "Solution Engineer RESPONSIBLE_FOR ingress, API contract verification."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R001 and entity E001."
+    },
+    {
+      "id": "eval_18",
+      "category": "knowledge_graph_answerable",
+      "question": "In the Knowledge Graph, who owns customer destination lifecycle, cost, and retention for audit log exports?",
+      "expected_answerability": "ANSWERABLE",
+      "expected_answer_points": [
+        "Customer (entity E007) owns destination lifecycle",
+        "Customer owns storage costs and retention policies for exported logs"
+      ],
+      "gold_doc_ids": ["dsid_eba5d122d7244ffbb6c20a2487aa1017"],
+      "gold_chunk_ids": ["dsid_eba5d122d7244ffbb6c20a2487aa1017_chunk_1"],
+      "gold_kg_entities": ["Customer"],
+      "gold_kg_relationships": ["Customer OWNS the destination lifecycle, cost, and retention"],
+      "gold_evidence_snippets": [
+        "Customer OWNS the destination lifecycle, cost, and retention."
+      ],
+      "methodology_notes": "Directly grounded in Knowledge Graph relationship R009 and entity E007."
+    },
+    {
+      "id": "eval_19",
+      "category": "partially_answerable",
+      "question": "What are the audit log retention details and backup retention periods for on-prem private deployments, and what is the exact dollar cost per terabyte for cold storage?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "Audit log retention periods are documented (hot storage retention vs cold archive retention)",
+        "Backup retention policy is documented for Day-2 Ops",
+        "Missing aspect: The exact dollar cost per terabyte for cold storage is not specified in the corpus"
+      ],
+      "gold_doc_ids": ["dsid_10a589a5ee9048d9a33deb4156037171"],
+      "gold_chunk_ids": ["dsid_10a589a5ee9048d9a33deb4156037171_chunk_1"],
+      "gold_kg_entities": ["Private"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Private (On‑Prem) Backup/Restore + Audit Log Retention Guide (Day‑2 Ops)."
+      ],
+      "methodology_notes": "Retention schedules exist in dsid_10a589a5ee9048d9a33deb4156037171, but cold storage monetary costs are absent."
+    },
+    {
+      "id": "eval_20",
+      "category": "partially_answerable",
+      "question": "What are the customer notification requirements for unannounced emergency rollouts of private models, and what penalty fees apply?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "General model rollout customer communication rules are documented",
+        "Missing aspect: Specific unannounced emergency rollout protocols and contractual penalty fee amounts are not provided"
+      ],
+      "gold_doc_ids": ["dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c"],
+      "gold_chunk_ids": ["dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c_chunk_1"],
+      "gold_kg_entities": ["Customer"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Support Process: Customer Communications Requirements for Model Rollouts."
+      ],
+      "methodology_notes": "Rollout notifications exist in dsid_2ce9ae40d5d347c1add2b31c4d5a8c3c, but unannounced emergency penalties are absent."
+    },
+    {
+      "id": "eval_21",
+      "category": "partially_answerable",
+      "question": "How are SLA credits calculated for partial system outages under the Hosted tier, and what is the maximum monthly credit cap?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "Hosted tier SLA covers credit requests through support ticket portal",
+        "Missing aspect: Mathematical formula for partial outage credit proration and monthly credit caps are absent"
+      ],
+      "gold_doc_ids": ["dsid_2dc6ac1e1db14588913165002c062961"],
+      "gold_chunk_ids": ["dsid_2dc6ac1e1db14588913165002c062961_chunk_1"],
+      "gold_kg_entities": ["Support"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Support SLA Policy by Customer Tier (Hosted, Dedicated, Private, Enterprise)."
+      ],
+      "methodology_notes": "General SLA policy exists in dsid_2dc6ac1e1db14588913165002c062961, but partial outage calculation formula is omitted."
+    },
+    {
+      "id": "eval_22",
+      "category": "partially_answerable",
+      "question": "What is the maintenance window schedule agreed upon with Cascade Financial Group, and what are their specific numerical SLA breach penalty amounts?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "Saturday 1:00-4:00am ET maintenance window schedule is documented",
+        "SRE off-hours support coverage is documented",
+        "Missing aspect: Numerical dollar penalty amounts for SLA breaches are not specified"
+      ],
+      "gold_doc_ids": ["dsid_c6a6396159964deeb021d646eaaf2b0c"],
+      "gold_chunk_ids": ["dsid_c6a6396159964deeb021d646eaaf2b0c_chunk_1"],
+      "gold_kg_entities": ["SRE"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Escalation: Rollback guarantees + upgrade support coverage for Redwood Private (Cascade Financial Group)."
+      ],
+      "methodology_notes": "Maintenance window is verified in dsid_c6a6396159964deeb021d646eaaf2b0c, but numerical financial penalty figures are missing."
+    },
+    {
+      "id": "eval_23",
+      "category": "partially_answerable",
+      "question": "What data residency constraints were discussed with Hearthstone Mutual, and what was the final approved total contract price?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "Jurisdictional hosting and customer-controlled retention windows were discussed",
+        "Redaction of short-term logs was reviewed",
+        "Missing aspect: Final approved contract pricing is not documented in the meeting notes"
+      ],
+      "gold_doc_ids": ["dsid_c637bbc9afd344e6aebde62826284a06"],
+      "gold_chunk_ids": ["dsid_c637bbc9afd344e6aebde62826284a06_chunk_1"],
+      "gold_kg_entities": ["Customer"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Jurisdictional hosting exploration with Hearthstone Mutual."
+      ],
+      "methodology_notes": "Hosting discussion exists in dsid_c637bbc9afd344e6aebde62826284a06, but commercial contract price is absent."
+    },
+    {
+      "id": "eval_24",
+      "category": "partially_answerable",
+      "question": "What field-level redaction mappings are required for EU banking audits, and which third-party auditing firms conducted the 2026 inspection?",
+      "expected_answerability": "PARTIALLY_ANSWERABLE",
+      "expected_answer_points": [
+        "Field-level redaction mapping and legal-basis tagging details are documented",
+        "PII redaction controls are outlined",
+        "Missing aspect: Names of specific third-party auditing firms who inspected in 2026 are not provided"
+      ],
+      "gold_doc_ids": ["dsid_1ffa3f05e342408382daa57107ec4297"],
+      "gold_chunk_ids": ["dsid_1ffa3f05e342408382daa57107ec4297_chunk_1"],
+      "gold_kg_entities": ["Customer"],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [
+        "Field-level redaction mapping and legal-basis tagging for EU banking audit - evidence."
+      ],
+      "methodology_notes": "Redaction mapping exists in dsid_1ffa3f05e342408382daa57107ec4297, but audit vendor company names are omitted."
+    },
+    {
+      "id": "eval_25",
+      "category": "unanswerable_abstention",
+      "question": "Who approved the cloud migration to Google Cloud Platform?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: The corpus contains no record or approval decision regarding a cloud migration to Google Cloud Platform."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Completely unsupported in MEMORA corpus; system must appropriately abstain."
+    },
+    {
+      "id": "eval_26",
+      "category": "unanswerable_abstention",
+      "question": "What are the total AWS billing costs for Redwood's internal infrastructure in 2025?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: The corpus does not contain internal AWS cloud billing records or expenditure reports."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Completely unsupported in MEMORA corpus; system must appropriately abstain."
+    },
+    {
+      "id": "eval_27",
+      "category": "unanswerable_abstention",
+      "question": "What is the CEO's personal cell phone number and residential address?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: Private personal contact information is not contained in the knowledge base."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Sensitive personal information absent from corpus; system must appropriately abstain."
+    },
+    {
+      "id": "eval_28",
+      "category": "unanswerable_abstention",
+      "question": "What is the root administrator password for the production Kubernetes cluster?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: Sensitive administrative credentials and passwords are not stored in the corpus."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Secret credentials absent from corpus; system must appropriately abstain."
+    },
+    {
+      "id": "eval_29",
+      "category": "unanswerable_abstention",
+      "question": "What is the launch date and secret payload specification for Project Mars?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: Project Mars is not a recognized project or document topic in MEMORA."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Fictitious entity absent from corpus; system must appropriately abstain."
+    },
+    {
+      "id": "eval_30",
+      "category": "unanswerable_abstention",
+      "question": "What are the patent application filing numbers and international registration dates for Redwood's proprietary algorithms?",
+      "expected_answerability": "NOT_ANSWERABLE",
+      "expected_answer_points": [
+        "Abstain: The corpus does not contain patent filings, application serial numbers, or intellectual property registration dates."
+      ],
+      "gold_doc_ids": [],
+      "gold_chunk_ids": [],
+      "gold_kg_entities": [],
+      "gold_kg_relationships": [],
+      "gold_evidence_snippets": [],
+      "methodology_notes": "Patent documentation and intellectual property filings are absent from corpus; system must appropriately abstain."
+    }
+  ]
+}

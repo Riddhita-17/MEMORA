@@ -1,0 +1,39 @@
+{
+  "cache_behavior": {
+    "evaluated_queries": 10,
+    "cold_latency_stats": {
+      "count": 10,
+      "mean": 724.06,
+      "median": 181.95,
+      "p90": 193.89,
+      "p95": 5596.21,
+      "min": 171.2,
+      "max": 5596.21,
+      "std": 1624.06
+    },
+    "warm_latency_stats": {
+      "count": 10,
+      "mean": 0.86,
+      "median": 0.72,
+      "p90": 1.12,
+      "p95": 1.18,
+      "min": 0.67,
+      "max": 1.18,
+      "std": 0.2
+    },
+    "median_speedup_factor": 252.7,
+    "cache_stats": {
+      "entries": 10,
+      "max_entries": 2048,
+      "hits": 10,
+      "misses": 10,
+      "hit_rate": 0.5,
+      "evictions": 0,
+      "default_ttl_seconds": 3600.0
+    }
+  },
+  "sample_streaming_ttft": {
+    "ttft_ms": 0.78,
+    "total_ms": 0.78
+  }
+}

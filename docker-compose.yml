@@ -1,0 +1,79 @@
+# ==============================================================================
+# MEMORA Staging & Production Docker Compose Configuration
+# Complete multi-tenant RAG + KG platform with persistent storage & reverse proxy
+# ==============================================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: memora-backend:staging
+    container_name: memora_backend
+    restart: unless-stopped
+    env_file:
+      - .env.staging
+    environment:
+      - MEMORA_ENV=staging
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - MEMORA_DATABASE_PATH=/app/instance/memora_accounts.db
+      - MEMORA_TRUSTED_PROXIES=frontend,gateway,127.0.0.1,::1,172.16.0.0/12,10.0.0.0/8
+      - HF_HOME=/app/models/huggingface
+      - SENTENCE_TRANSFORMERS_HOME=/app/models/huggingface
+      - MEMORA_ALLOW_MODEL_DOWNLOAD=true
+    volumes:
+      # Persistent SQLite database volume (preserves companies, users, audit logs)
+      - memora_instance_data:/app/instance
+      # Curated corpus data (chunks, parquet files, FAISS vector index, BM25 index)
+      - memora_corpus_data:/app/data
+      # Embedding model cache & Cross-Encoder cache
+      - memora_models_data:/app/models
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - memora_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: memora-frontend:staging
+    container_name: memora_frontend
+    restart: unless-stopped
+    ports:
+      - "${PORT:-80}:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - memora_network
+
+volumes:
+  # Persistent volume for SQLite accounts, tenant documents, and query history
+  memora_instance_data:
+    name: memora_instance_data
+  # Persistent volume for cleaned corpus documents, FAISS indexes, and BM25 index
+  memora_corpus_data:
+    name: memora_corpus_data
+  # Persistent volume for downloaded sentence-transformer / HuggingFace models
+  memora_models_data:
+    name: memora_models_data
+
+networks:
+  memora_network:
+    name: memora_network
+    driver: bridge
