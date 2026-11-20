@@ -213,13 +213,13 @@ def build_trusted_origins(cors_origins: list[str], request_origin: str | None) -
 
 
 def set_session_cookie(response: Response, token: str, settings: Settings) -> None:
-    """Attach the signed HttpOnly session cookie with 8-hour lifetime and SameSite=Lax."""
+    """Attach the signed HttpOnly session cookie with configured lifetime and SameSite policy."""
     response.set_cookie(
         key=SESSION_COOKIE_NAME,
         value=token,
         max_age=settings.session_ttl_seconds,
         httponly=True,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=settings.session_cookie_secure,
         path="/",
     )
@@ -231,19 +231,19 @@ def clear_session_cookie(response: Response, settings: Settings) -> None:
         key=SESSION_COOKIE_NAME,
         path="/",
         httponly=True,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=settings.session_cookie_secure,
     )
 
 
 def set_csrf_cookie(response: Response, token: str, settings: Settings) -> None:
-    """Attach a readable SameSite=Lax CSRF cookie paired with X-CSRF-Token checks."""
+    """Attach a readable CSRF cookie paired with X-CSRF-Token checks."""
     response.set_cookie(
         key=CSRF_COOKIE_NAME,
         value=token,
         max_age=settings.session_ttl_seconds,
         httponly=False,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=settings.session_cookie_secure,
         path="/",
     )
@@ -255,6 +255,6 @@ def clear_csrf_cookie(response: Response, settings: Settings) -> None:
         key=CSRF_COOKIE_NAME,
         path="/",
         httponly=False,
-        samesite="lax",
+        samesite=settings.cookie_samesite,
         secure=settings.session_cookie_secure,
     )

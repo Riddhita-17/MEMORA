@@ -295,6 +295,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "Authorization",
             "X-Request-ID",
         ],
+        expose_headers=[
+            "X-Request-ID",
+            CSRF_HEADER_NAME,
+        ],
     )
 
     @application.exception_handler(StarletteHTTPException)

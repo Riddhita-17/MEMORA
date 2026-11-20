@@ -367,7 +367,7 @@ def test_production_cookie_secure_and_fail_safe_missing_secret(
         assert login_resp.status_code == 200
         cookie_header = login_resp.headers.get_list("set-cookie")[0].lower()
         assert "httponly" in cookie_header
-        assert "samesite=lax" in cookie_header
+        assert "samesite=none" in cookie_header
         assert f"max-age={SESSION_TTL_SECONDS}" in cookie_header
         assert "; secure" in cookie_header
 

@@ -59,10 +59,10 @@ _DEFAULT_CORS_ORIGINS = ("http://localhost:5173", "http://127.0.0.1:5173")
 
 
 def _parse_origins(raw: str | None) -> list[str]:
-    """Parse comma-separated CORS origins cleanly."""
+    """Parse comma-separated CORS origins cleanly, normalizing trailing slashes."""
     if not raw or not raw.strip():
         return list(_DEFAULT_CORS_ORIGINS)
-    origins = [item.strip() for item in raw.split(",") if item.strip()]
+    origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
     return origins or list(_DEFAULT_CORS_ORIGINS)
 
 
@@ -73,6 +73,7 @@ class Settings:
     env: str = "development"
     secret_key: str = ""
     session_cookie_secure: bool = False
+    session_cookie_samesite: str = "lax"
     session_ttl_seconds: int = 8 * 60 * 60
     login_max_attempts: int = 5
     login_window_seconds: int = 300
@@ -154,6 +155,11 @@ class Settings:
     def is_production(self) -> bool:
         """Whether the application is configured for production deployment."""
         return self.env.strip().lower() in {"production", "prod"}
+
+    @property
+    def cookie_samesite(self) -> str:
+        """Effective SameSite policy for session and CSRF cookies ('lax', 'strict', or 'none')."""
+        return (self.session_cookie_samesite or "lax").strip().lower()
 
     @property
     def session_secret_configured(self) -> bool:
@@ -298,7 +304,7 @@ class Settings:
                 "sqlite_db_initialized": assets["sqlite_db_initialized"],
                 "session_lifetime_hours": self.session_ttl_seconds // 3600,
                 "cookie_httponly": True,
-                "cookie_samesite": "Lax",
+                "cookie_samesite": self.cookie_samesite,
                 "cookie_secure": self.session_cookie_secure,
                 "csrf_protection_enabled": True,
                 "server_session_revocation_enabled": True,
@@ -328,6 +334,20 @@ def load_settings(env_path: Path | None = None) -> Settings:
         cookie_secure = _parse_bool(raw_cookie_secure, default=is_prod)
     else:
         cookie_secure = is_prod
+
+    raw_cookie_samesite = os.getenv("MEMORA_COOKIE_SAMESITE")
+    if raw_cookie_samesite and raw_cookie_samesite.strip():
+        parsed_samesite = raw_cookie_samesite.strip().lower()
+        if parsed_samesite in {"lax", "strict", "none"}:
+            cookie_samesite = parsed_samesite
+        else:
+            cookie_samesite = "none" if is_prod else "lax"
+    else:
+        cookie_samesite = "none" if is_prod else "lax"
+
+    # SameSite=None requires Secure=True in all modern browsers and specs
+    if cookie_samesite == "none":
+        cookie_secure = True
 
     raw_db = os.getenv("MEMORA_DATABASE_PATH", "instance/memora_accounts.db").strip()
     db_path = Path(raw_db)
@@ -423,10 +443,24 @@ def load_settings(env_path: Path | None = None) -> Settings:
         or main_admin_email
     )
 
+    frontend_base_url = (
+        os.getenv("MEMORA_FRONTEND_BASE_URL", "http://localhost:5173")
+        .strip()
+        .rstrip("/")
+        or "http://localhost:5173"
+    )
+    cors_origins = _parse_origins(os.getenv("MEMORA_CORS_ORIGINS"))
+    front_parsed = urlparse(frontend_base_url)
+    if front_parsed.scheme and front_parsed.netloc:
+        front_origin = f"{front_parsed.scheme}://{front_parsed.netloc}".rstrip("/")
+        if front_origin not in cors_origins:
+            cors_origins.append(front_origin)
+
     return Settings(
         env=env_name,
         secret_key=os.getenv("MEMORA_SECRET_KEY", "").strip(),
         session_cookie_secure=cookie_secure,
+        session_cookie_samesite=cookie_samesite,
         login_max_attempts=login_max_attempts,
         login_window_seconds=login_window_seconds,
         login_cooldown_seconds=login_cooldown_seconds,
@@ -437,12 +471,7 @@ def load_settings(env_path: Path | None = None) -> Settings:
         email_mode=email_mode,
         email_dev_dir=email_dev_dir,
         email_from=email_from,
-        frontend_base_url=(
-            os.getenv("MEMORA_FRONTEND_BASE_URL", "http://localhost:5173")
-            .strip()
-            .rstrip("/")
-            or "http://localhost:5173"
-        ),
+        frontend_base_url=frontend_base_url,
         invite_ttl_hours=invite_ttl_hours,
         email_verify_ttl_hours=email_verify_ttl_hours,
         password_reset_ttl_minutes=password_reset_ttl_minutes,
@@ -452,7 +481,7 @@ def load_settings(env_path: Path | None = None) -> Settings:
         smtp_password=os.getenv("MEMORA_SMTP_PASSWORD", "").strip(),
         smtp_use_tls=smtp_use_tls,
         smtp_use_ssl=smtp_use_ssl,
-        cors_origins=_parse_origins(os.getenv("MEMORA_CORS_ORIGINS")),
+        cors_origins=cors_origins,
         log_format=log_format,
         trusted_proxies=trusted_proxies,
         rate_limit_backend=rate_limit_backend,

@@ -7670,8 +7670,15 @@ function AppRoutes() {
       .then((data) => {
         if (active) setUser(data.user);
       })
-      .catch(() => {
-        if (active) setUser(null);
+      .catch((err) => {
+        if (!active) return;
+        // Only invalidate session on explicit 401 Unauthorized.
+        // Do not treat transient network errors (status 0) or 5xx cold starts as logout.
+        if (err?.status === 401) {
+          setUser(null);
+        } else {
+          console.warn("Transient /auth/me check warning:", err?.message || err);
+        }
       })
       .finally(() => {
         if (active) setChecking(false);
